@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Modern Website</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#f5f5f5;
+    }
+
+    /* Navbar */
+    nav{
+      background:#111;
+      color:white;
+      padding:15px 40px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:sticky;
+      top:0;
+    }
+
+    nav h2{
+      color:#00bcd4;
+    }
+
+    .nav-links a{
+      margin-left:20px;
+      text-decoration:none;
+      color:white;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .nav-links a:hover{
+      color:#00bcd4;
+    }
+
+    /* Pages */
+    .page{
+      display:none;
+      min-height:90vh;
+      padding:40px;
+    }
+
+    #home{
+      display:block;
+    }
+
+    /* Hero Section */
+    .hero{
+      height:400px;
+      background:linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+      url('https://images.unsplash.com/photo-1498050108023-c5249f4df085');
+      background-size:cover;
+      background-position:center;
+      border-radius:15px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      color:white;
+      text-align:center;
+      padding:20px;
+    }
+
+    .hero h1{
+      font-size:50px;
+      margin-bottom:20px;
+    }
+
+    .hero p{
+      font-size:20px;
+      margin-bottom:20px;
+    }
+
+    .hero button{
+      padding:12px 25px;
+      border:none;
+      background:#00bcd4;
+      color:white;
+      font-size:16px;
+      border-radius:8px;
+      cursor:pointer;
+    }
+
+    .hero button:hover{
+      background:#0097a7;
+    }
+
+    /* Cards */
+    .card-container{
+      margin-top:40px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+      gap:20px;
+    }
+
+    .card{
+      background:white;
+      padding:25px;
+      border-radius:12px;
+      box-shadow:0 0 10px rgba(0,0,0,0.1);
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+    }
+
+    .card h3{
+      margin-bottom:10px;
+      color:#333;
+    }
+
+    .card p{
+      color:#666;
+      line-height:1.5;
+    }
+
+    /* About */
+    .about-box{
+      background:white;
+      padding:40px;
+      border-radius:15px;
+      line-height:1.8;
+      box-shadow:0 0 10px rgba(0,0,0,0.1);
+    }
+
+    /* Contact */
+    .contact-box{
+      background:white;
+      width:400px;
+      margin:auto;
+      padding:30px;
+      border-radius:15px;
+      box-shadow:0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .contact-box input,
+    .contact-box textarea{
+      width:100%;
+      padding:12px;
+      margin-top:10px;
+      border:1px solid #ccc;
+      border-radius:8px;
+    }
+
+    .contact-box button{
+      margin-top:15px;
+      width:100%;
+      padding:12px;
+      border:none;
+      background:#00bcd4;
+      color:white;
+      border-radius:8px;
+      cursor:pointer;
+    }
+
+    .contact-box button:hover{
+      background:#0097a7;
+    }
+
+    #message{
+      margin-top:15px;
+      color:green;
+      font-weight:bold;
+      text-align:center;
+    }
+
+    footer{
+      background:#111;
+      color:white;
+      text-align:center;
+      padding:20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <h2>MyWebsite</h2>
+
+    <div class="nav-links">
+      <a onclick="showPage('home')">Home</a>
+      <a onclick="showPage('about')">About</a>
+      <a onclick="showPage('services')">Services</a>
+      <a onclick="showPage('contact')">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HOME PAGE -->
+  <section id="home" class="page">
+
+    <div class="hero">
+      <h1>Hi!These is Sanjeev</h1>
+      <p>Create beautiful frontend projects using HTML, CSS & JavaScript</p>
+
+      <button onclick="showPage('services')">
+        Explore Services
+      </button>
+    </div>
+
+    <div class="card-container">
+
+      <div class="card">
+        <h3>Frontend Design</h3>
+        <p>
+          Responsive and modern UI designs using pure HTML and CSS.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>JavaScript Projects</h3>
+        <p>
+          Interactive applications with dynamic functionality.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Responsive Layout</h3>
+        <p>
+          Websites that work perfectly on mobile, tablet and desktop.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT PAGE -->
+  <section id="about" class="page">
+
+    <div class="about-box">
+      <h1>About Us</h1>
+
+      <br>
+
+      <p>
+        This is a simple multi-page frontend website created using only
+        HTML, CSS and JavaScript.
+      </p>
+
+      <br>
+
+      <p>
+        Navigation between pages is controlled completely using JavaScript
+        without reloading the page.
+      </p>
+
+      <br>
+
+      <p>
+        Features included:
+      </p>
+
+      <ul style="margin-left:20px; margin-top:10px;">
+        <li>Dynamic Navigation</li>
+        <li>Interactive Buttons</li>
+        <li>Responsive Design</li>
+        <li>Contact Form</li>
+        <li>Hover Effects</li>
+      </ul>
+
+    </div>
+
+  </section>
+
+  <!-- SERVICES PAGE -->
+  <section id="services" class="page">
+
+    <h1 style="text-align:center; margin-bottom:30px;">
+      Our Services
+    </h1>
+
+    <div class="card-container">
+
+      <div class="card">
+        <h3>Web Development</h3>
+        <p>
+          Creating modern and responsive websites for businesses.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>UI/UX Design</h3>
+        <p>
+          Beautiful user interfaces with smooth user experience.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>JavaScript Functionality</h3>
+        <p>
+          Dynamic pages with animations and interactive content.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Portfolio Websites</h3>
+        <p>
+          Professional personal portfolio websites for developers.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT PAGE -->
+  <section id="contact" class="page">
+
+    <div class="contact-box">
+
+      <h1 style="text-align:center;">Contact Us</h1>
+
+      <input type="text" id="name" placeholder="Enter your name">
+
+      <input type="email" id="email" placeholder="Enter your email">
+
+      <textarea rows="5" placeholder="Enter your message"></textarea>
+
+      <button onclick="submitForm()">
+        Send Message
+      </button>
+
+      <p id="message"></p>
+
+    </div>
+
+  </section>
+
+  <footer>
+    <p>© 2026 MyWebsite | All Rights Reserved</p>
+  </footer>
+
+  <script>
+
+    // PAGE NAVIGATION
+    function showPage(pageId){
+
+      let pages = document.querySelectorAll('.page');
+
+      pages.forEach(function(page){
+        page.style.display = 'none';
+      });
+
+      document.getElementById(pageId).style.display = 'block';
+
+      window.scrollTo(0,0);
+    }
+
+    // CONTACT FORM
+    function submitForm(){
+
+      let name = document.getElementById('name').value;
+      let email = document.getElementById('email').value;
+
+      if(name === "" || email === ""){
+        document.getElementById('message').innerText =
+        "Please fill all fields";
+        document.getElementById('message').style.color = "red";
+      }
+      else{
+        document.getElementById('message').innerText =
+        "Message Sent Successfully!";
+        document.getElementById('message').style.color = "green";
+      }
+    }
+
+  </script>
+
+</body>
+</html>
